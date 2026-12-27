@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/rbx/:path*", "destination": "https://thumbnails.roblox.com/:path*" }
+  ]
+}
