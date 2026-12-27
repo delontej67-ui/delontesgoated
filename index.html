@@ -101,6 +101,15 @@ $('copy').onclick=async e=>{const b=e.currentTarget;
   try{await navigator.clipboard.writeText('taymoney125678');b.textContent='Copied taymoney125678'}
   catch{b.textContent='Username: taymoney125678';b.style.userSelect='all'}};
 draw();start();
+/* Ask Roblox for the current avatar on every visit (goes through the _redirects rule) */
+fetch('/rbx/v1/users/avatar?userIds=2263464429&size=420x420&format=Png&isCircular=false&t='+Date.now(),{cache:'no-store'})
+  .then(r=>r.ok?r.json():Promise.reject())
+  .then(j=>{const a=j.data[0];if(a.state!=='Completed')return;
+    const box=document.querySelector('.avatar');let img=box.querySelector('img');
+    if(!img){box.textContent='';img=new Image();img.alt='My Roblox avatar';box.append(img)}
+    img.src=a.imageUrl;if($('ghost'))$('ghost').src=a.imageUrl})
+  .catch(()=>{});
+
 
 const sky=$('sky'),s=sky.getContext('2d'),r=$('ring').getContext('2d');
 const size=()=>{sky.width=innerWidth;sky.height=innerHeight};size();addEventListener('resize',()=>{size();if(still)frame(0)});
